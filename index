@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impact Bingo · Effective Impact</title>
+<meta name="description" content="Spot it, do it, tick it. Complete a line and learn what effective impact is. Free course game.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#004aad;--g1:#16a637;--g2:#7ed957;--red:#e5231b;--orange:#ff9418;--line:#cfdcee}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0d2340;font:500 15px/1.45 Montserrat,system-ui,Arial,sans-serif;padding-bottom:52px}
+main{max-width:520px;margin:0 auto;padding:12px 10px}
+.kick{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1{margin:0;font-size:32px;font-weight:800;color:var(--blue);line-height:1.15}
+p{margin:6px 0 10px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e8eef7;padding:5px;border-radius:12px}
+.sq{min-height:76px;border:0;border-radius:7px;background:#fff;color:#0d2340;font:700 14px/1.25 Montserrat,system-ui,sans-serif;padding:2px;cursor:pointer;overflow:hidden;hyphens:manual}
+.sq.dnh,.sq.neg{background:var(--red);color:#fff}
+.sq.dlh{background:var(--orange);color:#1f1200}
+.sq.db{background:var(--g2);color:#06210d}
+.sq.dg,.sq.pos{background:var(--g1);color:#06210d}
+.sq.blue{background:var(--blue);color:#fff}
+.sq.plain{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.sq.on{box-shadow:inset 0 0 0 4px #0d2340,inset 0 0 0 6px #fff;font-weight:800}
+#status{font-weight:800;color:var(--blue);text-align:center;margin:12px 0 6px;font-size:17px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:13px;margin:8px 0 0;background:var(--blue);color:#fff;font:700 15px Montserrat,system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.btn.g{background:var(--g2);color:#06210d}
+.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700;margin:10px 0}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}
+#sheet{position:fixed;inset:0;background:rgba(6,24,56,.6);display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet div.box{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px 22px;max-height:85vh;overflow:auto}
+h2{margin:2px 0 8px;font-size:21px;color:var(--blue);font-weight:800}
+.def{border-left:5px solid var(--blue);background:#f2f6fc;border-radius:8px;padding:8px 12px;font-size:13.5px}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--blue);color:#fff;text-align:center;font-weight:800;letter-spacing:.04em;font-size:14px;padding:13px 6px}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div class="kick">Part 1 · Effectivity</div>
+<h1>Impact Bingo</h1>
+<p><b>Can you spot your impact this week?</b><br>Tap a square, do the challenge, tick it. Complete a row or a column for BINGO!</p>
+<div id="grid"></div>
+<div id="status"></div>
+<a class="btn g" id="share" target="_blank" rel="noopener">Share with a friend</a>
+<div style="display:flex;gap:8px"><button class="btn o" onclick="download()">Download results</button>
+<button class="btn o" onclick="restart()">Clear my card</button></div>
+</main>
+<div id="sheet" onclick="if(event.target===this)shut()"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+<footer>FREE COURSE · <a href="https://www.youtube.com/watch?v=o3DQADJ2xjE" target="_blank" rel="noopener" onclick="count('bingo-watch-part1-footer')">▶ WATCH PART 1</a></footer>
+<script data-goatcounter="https://investibleimpactinnovation.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+var G=[{"l": "Do No Harm", "q": "Stop or avoid one harm completely today.", "th": "Impact types", "ty": "dnh", "col": "dnh"}, {"l": "Quantity impact", "q": "Count how much or how often you did one positive action this week.", "th": "Quantity & quality", "ty": "", "col": "blue"}, {"l": "Positive impact", "q": "Spot one action around you with a positive impact.", "th": "Positive & negative", "ty": "", "col": "pos"}, {"l": "Scales fast", "q": "Name a positive impact idea that could scale fast. Why?", "th": "Scale", "ty": "", "col": "plain"}, {"l": "Do Less Harm", "q": "Make one harmful thing smaller today.", "th": "Impact types", "ty": "dlh", "col": "dlh"}, {"l": "Quality impact", "q": "Describe how much that action changed things for you.", "th": "Quantity & quality", "ty": "", "col": "blue"}, {"l": "Net impact", "q": "Add up your positive and negative impacts, quantity and quality, across all impact types.", "th": "Net impact", "ty": "", "col": "blue"}, {"l": "Scales slowly", "q": "Name a positive impact idea that would scale slowly. Why?", "th": "Scale", "ty": "", "col": "plain"}, {"l": "Do Better", "q": "Start one small, easy positive change or new habit.", "th": "Impact types", "ty": "db", "col": "db"}, {"l": "Negative impact", "q": "Spot one action around you with a negative impact.", "th": "Positive & negative", "ty": "", "col": "neg"}, {"l": "Do Good", "q": "Do one of your healthy habits fully, for example a good workout.", "th": "Impact types", "ty": "dg", "col": "dg"}, {"l": "Observe", "q": "Watch one daily problem closely before you think of a solution.", "th": "Innovation technique", "ty": "", "col": "plain"}];
+var DEF={dnh:"Do No Harm: avoid or remove a harm completely.",dlh:"Do Less Harm: make a harm smaller.",db:"Do Better: a small, easy positive change or new habit.",dg:"Do Good: a clear positive action, like your healthy habits."};
+var LINES=[],i,j;
+for(i=0;i<4;i++)LINES.push([i*3,i*3+1,i*3+2]);
+for(j=0;j<3;j++)LINES.push([j,j+3,j+6,j+9]);
+var KEY="iii-impact-bingo-mix",S={},best=0,notes={};
+try{var v=JSON.parse(localStorage.getItem(KEY));if(v){S=v.s||{};notes=v.n||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s:S,n:notes}))}catch(e){}}
+function count(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+function on(i){return !!S[i]}
+function wins(){return LINES.filter(function(l){return l.every(on)})}
+function done(){return Object.keys(S).length}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function draw(){
+ var w=wins(),lit={};w.forEach(function(l){l.forEach(function(k){lit[k]=1})});
+ document.getElementById("grid").innerHTML=G.map(function(q,k){
+  return '<button class="sq '+q.col+(on(k)?' on':'')+'" aria-pressed="'+on(k)+'" onclick="show('+k+')">'+q.l+(on(k)?'<br>✓':'')+'</button>';
+ }).join("");
+ document.getElementById("status").textContent=done()===12?"Full card! "+w.length+" lines":w.length?"BINGO! "+w.length+(w.length>1?" lines":" line")+" · "+done()+"/12":done()+" of 12 squares ticked";
+ var msg="I ticked "+done()+" of 12 squares in Impact Bingo. Play the Game (Free Course): "+location.href.split("#")[0];
+ document.getElementById("share").href="https://wa.me/?text="+encodeURIComponent(msg);
+ return w.length;
+}
+function show(k){
+ var q=G[k];
+ document.getElementById("box").innerHTML='<div class="kick">'+q.th+'</div><h2>'+q.l+'</h2><p>'+q.q+'</p>'+
+  (q.ty?'<div class="def">'+DEF[q.ty]+'</div>':'')+
+  '<p><label for="nt" style="font-weight:700;font-size:13px">My example (optional)</label><textarea id="nt" rows="2" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:8px;font:inherit">'+esc(notes[k]||"")+'</textarea></p>'+
+  '<button class="btn" onclick="tick('+k+',1)">I did it ✓</button>'+
+  (S[k]?'<button class="btn o" onclick="tick('+k+',0)">Untick</button>':'')+
+  '<button class="btn o" onclick="shut()">Back to my card</button>';
+ document.getElementById("sheet").style.display="flex";
+}
+function shut(){document.getElementById("sheet").style.display="none"}
+function tick(k,yes){
+ var before=wins().length,first=done()===0;
+ notes[k]=document.getElementById("nt").value.trim();
+ if(yes)S[k]=1;else delete S[k];
+ save();var n=draw();shut();
+ if(yes&&first)count("bingo-first-tick");
+ if(before===0&&n>0){count("bingo-line");cheer()}
+ if(yes&&done()===12)count("bingo-full-card");
+}
+function cheer(){
+ document.getElementById("box").innerHTML='<h2>BINGO! 🎉</h2><p>You completed a line.</p><div class="def"><b>Remember:</b> net impact is the add-up of all impact types, positive and negative.</div><a class="btn " href="https://www.youtube.com/watch?v=o3DQADJ2xjE" target="_blank" rel="noopener" onclick="count(\'bingo-watch-part1-popup\')">▶ Watch Part 1: Effectivity (free)</a><button class="btn o" onclick="shut()">Keep playing: fill the card</button>';
+ document.getElementById("sheet").style.display="flex";
+}
+function download(){
+ var t="IMPACT BINGO · Effective Impact (Free Course)\n\n"+done()+" of 12 squares, "+wins().length+" line(s)\n\n";
+ G.forEach(function(q,k){if(q&&S[k])t+="✓ "+q.l+" ("+q.th+")"+(notes[k]?": "+notes[k]:"")+"\n"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="my-impact-bingo.txt";document.body.appendChild(a);a.click();a.remove();
+}
+function restart(){if(done()&&!confirm("Clear your ticks and examples?"))return;S={};notes={};save();draw()}
+draw();
+</script>
+</body>
+</html>
